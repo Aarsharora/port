@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Shree - Full Stack Developer. Get in touch for projects, collaborations, or opportunities." />
+  <title>Contact | Shree Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">S</div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-text">Loading Experience...</p>
+    </div>
+  </div>
+
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+        <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+        <li><a href="skills.html" class="nav-link" data-page="skills">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li>
+        <li><a href="contact.html" class="nav-link active" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="assets/resume.pdf" class="btn-resume" download>
+          <i class="fas fa-download"></i> Resume
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content" data-aos="fade-up">
+        <span class="section-badge">Let's Talk</span>
+        <h1 class="page-hero-title">Get In <span class="gradient-text">Touch</span></h1>
+        <p class="page-hero-subtitle">Have a project in mind? I'd love to hear from you. Let's build something great together!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="contact-info-col" data-aos="fade-right">
+          <div class="section-header text-left">
+            <span class="section-badge">Don't Be Shy</span>
+            <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+          </div>
+          <p class="contact-intro">
+            I'm currently available for freelance work and internship opportunities. Whether you have a project, a question, or just want to say hi — my inbox is always open!
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-info-card glass-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="contact-card-icon" style="--icon-color: #6C63FF;">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-card-content">
+                <h4>Email</h4>
+                <a href="mailto:shree@email.com">shree@email.com</a>
+              </div>
+            </div>
+            <div class="contact-info-card glass-card" data-aos="fade-up" data-aos-delay="200">
+              <div class="contact-card-icon" style="--icon-color: #00D9A5;">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-card-content">
+                <h4>Phone</h4>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </div>
+            </div>
+            <div class="contact-info-card glass-card" data-aos="fade-up" data-aos-delay="300">
+              <div class="contact-card-icon" style="--icon-color: #FF6B6B;">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-card-content">
+                <h4>Location</h4>
+                <span>India 🇮🇳</span>
+              </div>
+            </div>
+            <div class="contact-info-card glass-card" data-aos="fade-up" data-aos-delay="400">
+              <div class="contact-card-icon" style="--icon-color: #F59E0B;">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-card-content">
+                <h4>Response Time</h4>
+                <span>Within 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability Status -->
+          <div class="availability-status" data-aos="fade-up" data-aos-delay="500">
+            <div class="status-dot"></div>
+            <span>Currently available for new opportunities</span>
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-socials" data-aos="fade-up" data-aos-delay="600">
+            <h4>Find Me On</h4>
+            <div class="social-links-row">
+              <a href="https://github.com/" class="social-link-card" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com/" class="social-link-card" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://twitter.com/" class="social-link-card" target="_blank" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+              </a>
+              <a href="https://instagram.com/" class="social-link-card" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-col" data-aos="fade-left">
+          <div class="contact-form-wrapper glass-card">
+            <div class="form-header">
+              <h3>Send Me a Message</h3>
+              <p>I'll get back to you as soon as possible</p>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="from_name"
+                      placeholder="John Doe"
+                      required
+                      autocomplete="name"
+                    />
+                  </div>
+                  <span class="field-error" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="from_email"
+                      placeholder="john@example.com"
+                      required
+                      autocomplete="email"
+                    />
+                  </div>
+                  <span class="field-error" id="email-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-tag"></i>
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="Project Inquiry / Collaboration..."
+                    required
+                  />
+                </div>
+                <span class="field-error" id="subject-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-service">Type of Service</label>
+                <div class="input-wrapper select-wrapper">
+                  <i class="fas fa-briefcase"></i>
+                  <select id="contact-service" name="service">
+                    <option value="">Select a service...</option>
+                    <option value="frontend">Frontend Development</option>
+                    <option value="backend">Backend Development</option>
+                    <option value="fullstack">Full Stack Development</option>
+                    <option value="design">UI/UX Design</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <div class="input-wrapper textarea-wrapper">
+                  <i class="fas fa-comment-dots"></i>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    placeholder="Tell me about your project, timeline, and budget..."
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+                <span class="field-error" id="message-error"></span>
+              </div>
+
+              <div class="form-footer">
+                <div class="char-count" id="char-count">0 / 1000 characters</div>
+                <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                  <span class="btn-text">Send Message</span>
+                  <span class="btn-loading hidden"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+                  <i class="fas fa-paper-plane btn-icon"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Form Success State -->
+            <div class="form-success hidden" id="form-success">
+              <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h3>Message Sent! 🎉</h3>
+              <p>Thank you for reaching out. I'll get back to you within 24 hours.</p>
+              <button class="btn btn-outline" id="send-another">Send Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-wrapper glass-card" data-aos="fade-up">
+        <div class="map-header">
+          <h3><i class="fas fa-map-marked-alt"></i> Location</h3>
+          <span>India, South Asia</span>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30400893.33928!2d61.00317!3d20.593684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1694500000000!5m2!1sen!2sin"
+            width="100%"
+            height="300"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="My Location - India"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Full Stack Developer & UI/UX Designer. Building digital experiences that matter.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:shree@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Frontend Dev</a></li>
+            <li><a href="#">Backend Dev</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>Get In Touch</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>shree@email.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>India</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary btn-sm">Say Hello 👋</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="gradient-text">Shree</span>. All rights reserved.</p>
+        <p>Designed by <a href="https://aroraitsolutations.netlify.app/" target="_blank" rel="noopener" style="background:linear-gradient(to right,#00d2ff,#9d50bb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Arsh Arora</a> &nbsp;|&nbsp; Built with <span class="heart">❤️</span> and lots of ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

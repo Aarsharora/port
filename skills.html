@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shree's Skills - Frontend, Backend, and DevOps technologies I work with." />
+  <title>Skills | Shree Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">S</div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-text">Loading Experience...</p>
+    </div>
+  </div>
+
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- SVG Gradient Defs for Circular Progress -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00d2ff"/>
+        <stop offset="100%" stop-color="#9d50bb"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+        <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+        <li><a href="skills.html" class="nav-link active" data-page="skills">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="assets/resume.pdf" class="btn-resume" download>
+          <i class="fas fa-download"></i> Resume
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content" data-aos="fade-up">
+        <span class="section-badge">My Arsenal</span>
+        <h1 class="page-hero-title">Tech <span class="gradient-text">Skills</span></h1>
+        <p class="page-hero-subtitle">Tools and technologies I use to build amazing things</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Progress -->
+  <section class="skills-progress-section">
+    <div class="container">
+      <div class="skills-tabs-wrapper" data-aos="fade-up">
+        <div class="skills-category-tabs">
+          <button class="skill-tab active" data-cat="all"><i class="fas fa-th"></i> All</button>
+          <button class="skill-tab" data-cat="frontend"><i class="fas fa-palette"></i> Frontend</button>
+          <button class="skill-tab" data-cat="backend"><i class="fas fa-server"></i> Backend</button>
+          <button class="skill-tab" data-cat="tools"><i class="fas fa-tools"></i> Tools</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <!-- Frontend Skills -->
+        <div class="skill-card glass-card" data-category="frontend" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #E34F26;">
+              <i class="fab fa-html5"></i>
+            </div>
+            <div class="skill-info">
+              <h3>HTML5</h3>
+              <span>Frontend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="95" style="--bar-color: #E34F26;"></div>
+          </div>
+          <div class="skill-percent">95%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="frontend" data-aos="fade-up" data-aos-delay="150">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #264DE4;">
+              <i class="fab fa-css3-alt"></i>
+            </div>
+            <div class="skill-info">
+              <h3>CSS3</h3>
+              <span>Frontend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="90" style="--bar-color: #264DE4;"></div>
+          </div>
+          <div class="skill-percent">90%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="frontend" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #F7DF1E;">
+              <i class="fab fa-js"></i>
+            </div>
+            <div class="skill-info">
+              <h3>JavaScript</h3>
+              <span>Frontend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="88" style="--bar-color: #F7DF1E;"></div>
+          </div>
+          <div class="skill-percent">88%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="frontend" data-aos="fade-up" data-aos-delay="250">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #61DAFB;">
+              <i class="fab fa-react"></i>
+            </div>
+            <div class="skill-info">
+              <h3>React.js</h3>
+              <span>Frontend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="85" style="--bar-color: #61DAFB;"></div>
+          </div>
+          <div class="skill-percent">85%</div>
+        </div>
+
+        <!-- Backend Skills -->
+        <div class="skill-card glass-card" data-category="backend" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #68A063;">
+              <i class="fab fa-node-js"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Node.js</h3>
+              <span>Backend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="80" style="--bar-color: #68A063;"></div>
+          </div>
+          <div class="skill-percent">80%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="backend" data-aos="fade-up" data-aos-delay="150">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #3776AB;">
+              <i class="fab fa-python"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Python</h3>
+              <span>Backend</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="78" style="--bar-color: #3776AB;"></div>
+          </div>
+          <div class="skill-percent">78%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="backend" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #4DB33D;">
+              <i class="fas fa-database"></i>
+            </div>
+            <div class="skill-info">
+              <h3>MongoDB</h3>
+              <span>Database</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="75" style="--bar-color: #4DB33D;"></div>
+          </div>
+          <div class="skill-percent">75%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="backend" data-aos="fade-up" data-aos-delay="250">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #00758F;">
+              <i class="fas fa-database"></i>
+            </div>
+            <div class="skill-info">
+              <h3>MySQL</h3>
+              <span>Database</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="72" style="--bar-color: #00758F;"></div>
+          </div>
+          <div class="skill-percent">72%</div>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-card glass-card" data-category="tools" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #F05032;">
+              <i class="fab fa-git-alt"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Git & GitHub</h3>
+              <span>Version Control</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="88" style="--bar-color: #F05032;"></div>
+          </div>
+          <div class="skill-percent">88%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="tools" data-aos="fade-up" data-aos-delay="150">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #2496ED;">
+              <i class="fab fa-docker"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Docker</h3>
+              <span>DevOps</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="65" style="--bar-color: #2496ED;"></div>
+          </div>
+          <div class="skill-percent">65%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="tools" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #FF7262;">
+              <i class="fab fa-figma"></i>
+            </div>
+            <div class="skill-info">
+              <h3>Figma</h3>
+              <span>Design</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="80" style="--bar-color: #FF7262;"></div>
+          </div>
+          <div class="skill-percent">80%</div>
+        </div>
+
+        <div class="skill-card glass-card" data-category="tools" data-aos="fade-up" data-aos-delay="250">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper" style="--skill-color: #FF9900;">
+              <i class="fab fa-aws"></i>
+            </div>
+            <div class="skill-info">
+              <h3>AWS</h3>
+              <span>Cloud</span>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-bar-fill" data-width="60" style="--bar-color: #FF9900;"></div>
+          </div>
+          <div class="skill-percent">60%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circular Skills -->
+  <section class="circular-skills-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Core Expertise</span>
+        <h2 class="section-title">Proficiency <span class="gradient-text">Overview</span></h2>
+      </div>
+      <div class="circular-skills-grid">
+        <div class="circular-skill" data-aos="fade-up" data-aos-delay="100">
+          <div class="circle-progress" data-progress="92">
+            <svg viewBox="0 0 100 100" class="circle-svg">
+              <circle class="circle-bg" cx="50" cy="50" r="42"/>
+              <circle class="circle-fill" cx="50" cy="50" r="42" style="--progress: 92;"/>
+            </svg>
+            <div class="circle-icon"><i class="fas fa-code"></i></div>
+          </div>
+          <h3>Frontend Dev</h3>
+          <span>92%</span>
+        </div>
+        <div class="circular-skill" data-aos="fade-up" data-aos-delay="200">
+          <div class="circle-progress" data-progress="78">
+            <svg viewBox="0 0 100 100" class="circle-svg">
+              <circle class="circle-bg" cx="50" cy="50" r="42"/>
+              <circle class="circle-fill" cx="50" cy="50" r="42" style="--progress: 78;"/>
+            </svg>
+            <div class="circle-icon"><i class="fas fa-server"></i></div>
+          </div>
+          <h3>Backend Dev</h3>
+          <span>78%</span>
+        </div>
+        <div class="circular-skill" data-aos="fade-up" data-aos-delay="300">
+          <div class="circle-progress" data-progress="85">
+            <svg viewBox="0 0 100 100" class="circle-svg">
+              <circle class="circle-bg" cx="50" cy="50" r="42"/>
+              <circle class="circle-fill" cx="50" cy="50" r="42" style="--progress: 85;"/>
+            </svg>
+            <div class="circle-icon"><i class="fas fa-paint-brush"></i></div>
+          </div>
+          <h3>UI/UX Design</h3>
+          <span>85%</span>
+        </div>
+        <div class="circular-skill" data-aos="fade-up" data-aos-delay="400">
+          <div class="circle-progress" data-progress="70">
+            <svg viewBox="0 0 100 100" class="circle-svg">
+              <circle class="circle-bg" cx="50" cy="50" r="42"/>
+              <circle class="circle-fill" cx="50" cy="50" r="42" style="--progress: 70;"/>
+            </svg>
+            <div class="circle-icon"><i class="fas fa-cloud"></i></div>
+          </div>
+          <h3>DevOps / Cloud</h3>
+          <span>70%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Icons -->
+  <section class="tech-stack-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">My Stack</span>
+        <h2 class="section-title">Technologies I <span class="gradient-text">Work With</span></h2>
+      </div>
+      <div class="tech-icons-grid" data-aos="fade-up">
+        <div class="tech-icon-item" data-tip="HTML5"><i class="fab fa-html5" style="color:#E34F26;"></i><span>HTML5</span></div>
+        <div class="tech-icon-item" data-tip="CSS3"><i class="fab fa-css3-alt" style="color:#264DE4;"></i><span>CSS3</span></div>
+        <div class="tech-icon-item" data-tip="JavaScript"><i class="fab fa-js" style="color:#F7DF1E;"></i><span>JavaScript</span></div>
+        <div class="tech-icon-item" data-tip="React"><i class="fab fa-react" style="color:#61DAFB;"></i><span>React</span></div>
+        <div class="tech-icon-item" data-tip="Node.js"><i class="fab fa-node-js" style="color:#68A063;"></i><span>Node.js</span></div>
+        <div class="tech-icon-item" data-tip="Python"><i class="fab fa-python" style="color:#3776AB;"></i><span>Python</span></div>
+        <div class="tech-icon-item" data-tip="Git"><i class="fab fa-git-alt" style="color:#F05032;"></i><span>Git</span></div>
+        <div class="tech-icon-item" data-tip="GitHub"><i class="fab fa-github" style="color:#fff;"></i><span>GitHub</span></div>
+        <div class="tech-icon-item" data-tip="Docker"><i class="fab fa-docker" style="color:#2496ED;"></i><span>Docker</span></div>
+        <div class="tech-icon-item" data-tip="AWS"><i class="fab fa-aws" style="color:#FF9900;"></i><span>AWS</span></div>
+        <div class="tech-icon-item" data-tip="Figma"><i class="fab fa-figma" style="color:#FF7262;"></i><span>Figma</span></div>
+        <div class="tech-icon-item" data-tip="Linux"><i class="fab fa-linux" style="color:#FCC624;"></i><span>Linux</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Full Stack Developer & UI/UX Designer. Building digital experiences that matter.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:shree@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Frontend Dev</a></li>
+            <li><a href="#">Backend Dev</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>Get In Touch</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>shree@email.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>India</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary btn-sm">Say Hello 👋</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="gradient-text">Shree</span>. All rights reserved.</p>
+        <p>Designed by <a href="https://aroraitsolutations.netlify.app/" target="_blank" rel="noopener" style="background:linear-gradient(to right,#00d2ff,#9d50bb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Arsh Arora</a> &nbsp;|&nbsp; Built with <span class="heart">❤️</span> and lots of ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

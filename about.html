@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Shree - Full Stack Developer. Learn about my education, experience, and journey in tech." />
+  <title>About | Shree Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">S</div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-text">Loading Experience...</p>
+    </div>
+  </div>
+
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+        <li><a href="about.html" class="nav-link active" data-page="about">About</a></li>
+        <li><a href="skills.html" class="nav-link" data-page="skills">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="assets/resume.pdf" class="btn-resume" download>
+          <i class="fas fa-download"></i> Resume
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content" data-aos="fade-up">
+        <span class="section-badge">Get To Know Me</span>
+        <h1 class="page-hero-title">About <span class="gradient-text">Me</span></h1>
+        <p class="page-hero-subtitle">A passionate developer building the future, one line of code at a time</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Intro -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-col" data-aos="fade-right">
+          <div class="about-image-wrapper">
+            <div class="about-image-frame">
+              <img src="assets/images/profile.jpg" alt="Shree" class="about-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+              <div class="about-img-fallback">S</div>
+            </div>
+            <div class="about-experience-badge">
+              <div class="exp-number">2+</div>
+              <div class="exp-text">Years<br/>Experience</div>
+            </div>
+            <div class="about-tech-stack-badge">
+              <i class="fas fa-code"></i>
+              <span>10+ Technologies</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content-col" data-aos="fade-left">
+          <div class="section-header text-left">
+            <span class="section-badge">Who Am I?</span>
+            <h2 class="section-title">I'm <span class="gradient-text">Shree</span></h2>
+          </div>
+          <p class="about-text">
+            A dedicated <strong>Full Stack Developer</strong> and <strong>Computer Science Student</strong> with a passion for creating innovative digital solutions. I specialize in building end-to-end web applications that combine elegant design with robust functionality.
+          </p>
+          <p class="about-text">
+            When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or writing technical articles. I believe in continuous learning and pushing the boundaries of what's possible with technology.
+          </p>
+          <div class="about-details-grid">
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-user"></i> Name</span>
+              <span class="detail-value">Shree</span>
+            </div>
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+              <span class="detail-value">India</span>
+            </div>
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-envelope"></i> Email</span>
+              <span class="detail-value">shree@email.com</span>
+            </div>
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-graduation-cap"></i> Degree</span>
+              <span class="detail-value">B.Tech in CS</span>
+            </div>
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-briefcase"></i> Freelance</span>
+              <span class="detail-value">Available</span>
+            </div>
+            <div class="about-detail">
+              <span class="detail-label"><i class="fas fa-language"></i> Languages</span>
+              <span class="detail-value">English, Hindi</span>
+            </div>
+          </div>
+          <div class="about-cta">
+            <a href="assets/resume.pdf" class="btn btn-primary" download>
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <a href="contact.html" class="btn btn-outline">
+              <i class="fas fa-paper-plane"></i> Hire Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">My Journey</span>
+        <h2 class="section-title">Education & <span class="gradient-text">Experience</span></h2>
+        <p class="section-subtitle">The path that shaped who I am today</p>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-tabs" data-aos="fade-up">
+          <button class="timeline-tab active" data-tab="education">
+            <i class="fas fa-graduation-cap"></i> Education
+          </button>
+          <button class="timeline-tab" data-tab="experience">
+            <i class="fas fa-briefcase"></i> Experience
+          </button>
+        </div>
+
+        <div class="timeline-content active" id="education-timeline">
+          <div class="timeline">
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-university"></i></div>
+                  <div>
+                    <h3>B.Tech - Computer Science & Engineering</h3>
+                    <span class="timeline-org">XYZ University</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> 2022 – 2026
+                  <span class="timeline-badge current">Current</span>
+                </div>
+                <p>Pursuing a comprehensive Computer Science degree with specialization in software engineering, algorithms, and distributed systems. CGPA: 8.5/10</p>
+                <div class="timeline-tags">
+                  <span>Data Structures</span>
+                  <span>Algorithms</span>
+                  <span>OS</span>
+                  <span>DBMS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-school"></i></div>
+                  <div>
+                    <h3>Higher Secondary Education (12th)</h3>
+                    <span class="timeline-org">ABC School</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> 2020 – 2022
+                </div>
+                <p>Completed higher secondary education with focus on Physics, Chemistry, and Mathematics. Scored 92% in board examinations.</p>
+                <div class="timeline-tags">
+                  <span>PCM</span>
+                  <span>92% Score</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-book"></i></div>
+                  <div>
+                    <h3>Secondary Education (10th)</h3>
+                    <span class="timeline-org">ABC School</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> 2018 – 2020
+                </div>
+                <p>Completed secondary education with exceptional performance. Scored 95% in CBSE board examinations.</p>
+                <div class="timeline-tags">
+                  <span>95% Score</span>
+                  <span>CBSE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-content hidden" id="experience-timeline">
+          <div class="timeline">
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-laptop-code"></i></div>
+                  <div>
+                    <h3>Full Stack Developer Intern</h3>
+                    <span class="timeline-org">TechCorp Solutions</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> Jan 2026 – Present
+                  <span class="timeline-badge current">Current</span>
+                </div>
+                <p>Working on developing and maintaining full-stack web applications using React, Node.js, and MongoDB. Collaborating with a team of 8 developers in an agile environment.</p>
+                <div class="timeline-tags">
+                  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Agile</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-code"></i></div>
+                  <div>
+                    <h3>Web Development Intern</h3>
+                    <span class="timeline-org">StartupXYZ</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> Jun 2025 – Dec 2025
+                </div>
+                <p>Built responsive landing pages and helped redesign the company's main product UI. Improved site performance by 40% through optimization techniques.</p>
+                <div class="timeline-tags">
+                  <span>HTML/CSS</span><span>JavaScript</span><span>UI Design</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card glass-card">
+                <div class="timeline-header">
+                  <div class="timeline-icon"><i class="fas fa-paint-brush"></i></div>
+                  <div>
+                    <h3>Freelance Web Developer</h3>
+                    <span class="timeline-org">Self-Employed</span>
+                  </div>
+                </div>
+                <div class="timeline-period">
+                  <i class="fas fa-calendar"></i> 2024 – Present
+                </div>
+                <p>Delivered 10+ custom web projects for local businesses including e-commerce sites, portfolios, and dashboards. Managed client relationships and project timelines.</p>
+                <div class="timeline-tags">
+                  <span>Freelance</span><span>E-commerce</span><span>Client Work</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="achievements-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Milestones</span>
+        <h2 class="section-title">Achievements & <span class="gradient-text">Certifications</span></h2>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="achievement-icon"><i class="fab fa-aws"></i></div>
+          <h3>AWS Cloud Practitioner</h3>
+          <p>Amazon Web Services</p>
+          <span class="achievement-year">2025</span>
+        </div>
+        <div class="achievement-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="achievement-icon"><i class="fab fa-react"></i></div>
+          <h3>React Developer Certification</h3>
+          <p>Meta / Coursera</p>
+          <span class="achievement-year">2025</span>
+        </div>
+        <div class="achievement-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Hackathon Winner</h3>
+          <p>National Level Hackathon</p>
+          <span class="achievement-year">2024</span>
+        </div>
+        <div class="achievement-card glass-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="achievement-icon"><i class="fab fa-google"></i></div>
+          <h3>Google UX Design Certificate</h3>
+          <p>Google / Coursera</p>
+          <span class="achievement-year">2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Full Stack Developer & UI/UX Designer. Building digital experiences that matter.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:shree@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Frontend Dev</a></li>
+            <li><a href="#">Backend Dev</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Database Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>Get In Touch</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>shree@email.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>India</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary btn-sm">Say Hello 👋</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="gradient-text">Shree</span>. All rights reserved.</p>
+        <p>Designed by <a href="https://aroraitsolutations.netlify.app/" target="_blank" rel="noopener" style="background:linear-gradient(to right,#00d2ff,#9d50bb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Arsh Arora</a> &nbsp;|&nbsp; Built with <span class="heart">❤️</span> and lots of ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

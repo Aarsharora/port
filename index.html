@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shree's Portfolio - Full Stack Developer & UI/UX Designer. Building modern, scalable web applications." />
+  <meta name="keywords" content="portfolio, developer, full stack, web developer, UI/UX, React, Node.js" />
+  <meta name="author" content="Shree" />
+  <title>Shree | Full Stack Developer Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">S</div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-text">Loading Experience...</p>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+        <li><a href="skills.html" class="nav-link" data-page="skills">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" data-page="projects">Projects</a></li>
+        <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="assets/resume.pdf" class="btn-resume" download>
+          <i class="fas fa-download"></i> Resume
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition" id="page-transition"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-greeting" data-aos="fade-up">
+          <span class="wave">👋</span> Hello, I'm
+        </div>
+        <h1 class="hero-name" data-aos="fade-up" data-aos-delay="100">
+          <span class="gradient-text">Shree</span>
+        </h1>
+        <div class="hero-typed-wrapper" data-aos="fade-up" data-aos-delay="200">
+          <span class="typed-prefix">I'm a </span>
+          <span class="typed-text" id="typed-text"></span>
+          <span class="typed-cursor">|</span>
+        </div>
+        <p class="hero-description" data-aos="fade-up" data-aos-delay="300">
+          Crafting exceptional digital experiences with cutting-edge technologies. 
+          Passionate about building scalable, performant, and beautiful web applications 
+          that make a real difference.
+        </p>
+        <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+          <a href="contact.html" class="btn btn-primary">
+            <span>Hire Me</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="assets/resume.pdf" class="btn btn-secondary" download>
+            <span>Download CV</span>
+            <i class="fas fa-download"></i>
+          </a>
+          <a href="projects.html" class="btn btn-outline">
+            <span>View Work</span>
+            <i class="fas fa-eye"></i>
+          </a>
+        </div>
+        <div class="hero-socials" data-aos="fade-up" data-aos-delay="500">
+          <a href="https://github.com/" class="social-icon" target="_blank" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://linkedin.com/" class="social-icon" target="_blank" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://twitter.com/" class="social-icon" target="_blank" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="mailto:shree@email.com" class="social-icon" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper" data-aos="zoom-in" data-aos-delay="200">
+        <div class="hero-image-container">
+          <div class="image-ring ring-1"></div>
+          <div class="image-ring ring-2"></div>
+          <div class="image-ring ring-3"></div>
+          <div class="image-glow"></div>
+          <div class="hero-avatar">
+            <img src="assets/images/profile.jpg" alt="Shree - Full Stack Developer" class="profile-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')" />
+            <div class="avatar-fallback">S</div>
+          </div>
+        </div>
+        <div class="floating-badge badge-1" data-aos="fade-left" data-aos-delay="600">
+          <i class="fas fa-code"></i>
+          <span>Full Stack Dev</span>
+        </div>
+        <div class="floating-badge badge-2" data-aos="fade-right" data-aos-delay="700">
+          <i class="fas fa-star"></i>
+          <span>5+ Projects</span>
+        </div>
+        <div class="floating-badge badge-3" data-aos="fade-up" data-aos-delay="800">
+          <i class="fas fa-graduation-cap"></i>
+          <span>CS Student</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid" data-aos="fade-up">
+        <div class="stat-card glass-card">
+          <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+          <div class="stat-number" data-target="500">0</div>
+          <div class="stat-label">GitHub Commits</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon"><i class="fas fa-coffee"></i></div>
+          <div class="stat-number" data-target="1200">0</div>
+          <div class="stat-label">Cups of Coffee</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon"><i class="fas fa-smile"></i></div>
+          <div class="stat-number" data-target="10">0</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">What I Offer</span>
+        <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
+        <p class="section-subtitle">Comprehensive solutions from design to deployment</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3>Frontend Development</h3>
+          <p>Building responsive, performant, and beautiful user interfaces with React, HTML5, CSS3, and modern JavaScript.</p>
+          <div class="service-tags">
+            <span>React</span><span>HTML/CSS</span><span>JavaScript</span>
+          </div>
+        </div>
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-server"></i>
+          </div>
+          <h3>Backend Development</h3>
+          <p>Creating robust REST APIs and server-side applications using Node.js, Express, Python, and databases.</p>
+          <div class="service-tags">
+            <span>Node.js</span><span>Express</span><span>Python</span>
+          </div>
+        </div>
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Crafting stunning user experiences with modern design principles, Figma prototypes, and pixel-perfect implementations.</p>
+          <div class="service-tags">
+            <span>Figma</span><span>Design</span><span>Prototyping</span>
+          </div>
+        </div>
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Database Design</h3>
+          <p>Designing efficient database schemas and implementing both SQL and NoSQL solutions for scalable applications.</p>
+          <div class="service-tags">
+            <span>MongoDB</span><span>MySQL</span><span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Responsive Design</h3>
+          <p>Ensuring flawless experiences across all devices — mobile, tablet, and desktop with fluid layouts.</p>
+          <div class="service-tags">
+            <span>Mobile-First</span><span>CSS Grid</span><span>Flexbox</span>
+          </div>
+        </div>
+        <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="600">
+          <div class="service-icon-wrapper">
+            <i class="fas fa-cloud"></i>
+          </div>
+          <h3>Deployment & DevOps</h3>
+          <p>Deploying applications to cloud platforms with CI/CD pipelines, Docker containers, and performance monitoring.</p>
+          <div class="service-tags">
+            <span>Vercel</span><span>Docker</span><span>GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Testimonials</span>
+        <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+        <p class="section-subtitle">Feedback from clients and collaborators</p>
+      </div>
+      <div class="testimonials-slider" data-aos="fade-up">
+        <div class="testimonial-track" id="testimonial-track">
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">Shree delivered an outstanding web application that exceeded our expectations. The code quality and attention to detail was remarkable.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">A</div>
+              <div class="author-info">
+                <strong>Alex Johnson</strong>
+                <span>CEO, TechStart</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">Working with Shree was a pleasure. Their technical skills combined with creative problem-solving made our project a huge success.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">S</div>
+              <div class="author-info">
+                <strong>Sarah Chen</strong>
+                <span>Product Manager</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">Exceptional developer! Shree built our entire platform from scratch with clean code, excellent documentation, and on-time delivery.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">M</div>
+              <div class="author-info">
+                <strong>Michael Torres</strong>
+                <span>CTO, DevHub</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prev-testimonial" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+          <div class="slider-dots" id="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <button class="slider-btn" id="next-testimonial" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview Section -->
+  <section class="blog-section" id="blog">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Blog</span>
+        <h2 class="section-title">Latest <span class="gradient-text">Articles</span></h2>
+        <p class="section-subtitle">Thoughts on tech, development, and more</p>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-react"></i></div>
+            <span class="blog-category">React</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-date"><i class="fas fa-calendar"></i> May 2, 2026</div>
+            <h3>Building Scalable React Applications</h3>
+            <p>Exploring patterns and best practices for building large-scale React applications that remain maintainable...</p>
+            <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-node-js"></i></div>
+            <span class="blog-category">Backend</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-date"><i class="fas fa-calendar"></i> Apr 28, 2026</div>
+            <h3>Node.js Performance Optimization Tips</h3>
+            <p>Deep dive into optimizing Node.js applications for maximum throughput and minimal latency in production...</p>
+            <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-palette"></i></div>
+            <span class="blog-category">Design</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-date"><i class="fas fa-calendar"></i> Apr 20, 2026</div>
+            <h3>The Art of Glassmorphism UI Design</h3>
+            <p>Understanding glassmorphism and how to implement stunning frosted glass effects in modern web applications...</p>
+            <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>Shree<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Full Stack Developer & UI/UX Designer. Building digital experiences that matter.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:shree@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Frontend Dev</a></li>
+            <li><a href="#">Backend Dev</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Database Design</a></li>
+            <li><a href="#">Deployment</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>Get In Touch</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>shree@email.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>India</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary btn-sm">Say Hello 👋</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="gradient-text">Shree</span>. All rights reserved.</p>
+        <p>Designed by <a href="https://aroraitsolutations.netlify.app/" target="_blank" rel="noopener" style="background:linear-gradient(to right,#00d2ff,#9d50bb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Arsh Arora</a> &nbsp;|&nbsp; Built with <span class="heart">❤️</span> and lots of ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
