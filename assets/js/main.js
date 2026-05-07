@@ -75,35 +75,44 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- Mobile Menu (Hamburger) ----
   const hamburger = document.getElementById('hamburger');
   const navLinksContainer = document.getElementById('nav-links');
-  
+  const navOverlay = document.getElementById('nav-overlay');
+
+  function openMenu() {
+    hamburger.classList.add('active');
+    navLinksContainer.classList.add('active');
+    if (navOverlay) navOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    hamburger.classList.remove('active');
+    navLinksContainer.classList.remove('active');
+    if (navOverlay) navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
   if (hamburger && navLinksContainer) {
     hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinksContainer.classList.toggle('active');
-      
-      // Animate hamburger spans if needed
-      const spans = hamburger.querySelectorAll('span');
       if (hamburger.classList.contains('active')) {
-        spans[0].style.transform = 'translateY(7px) rotate(45deg)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+        closeMenu();
       } else {
-        spans[0].style.transform = '';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = '';
+        openMenu();
       }
     });
 
-    // Close menu when a link is clicked
+    // Close menu when a nav link is clicked
     navLinksContainer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinksContainer.classList.remove('active');
-        const spans = hamburger.querySelectorAll('span');
-        spans[0].style.transform = '';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = '';
-      });
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu when overlay is clicked
+    if (navOverlay) {
+      navOverlay.addEventListener('click', closeMenu);
+    }
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
